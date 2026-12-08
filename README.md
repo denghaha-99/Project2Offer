@@ -22,3 +22,11 @@ python app.py
 ```
 
 启动后访问 `http://127.0.0.1:8765`，在右上角点击【配置模型】填入你的 API Key 即可使用（也可复制 `.env.example` 为 `.env` 预置配置）。
+<img width="1920" height="919" alt="image" src="https://github.com/user-attachments/assets/30f432be-6065-4868-8f07-a2102c8f207f" />
+<img width="1920" height="919" alt="image" src="https://github.com/user-attachments/assets/ebe685c8-7275-4b2d-aa93-33c835cc5f9e" />
+<img width="1920" height="919" alt="image" src="https://github.com/user-attachments/assets/0516bae2-ae69-4ddf-bf74-b64306fcc564" />
+<img width="1920" height="919" alt="image" src="https://github.com/user-attachments/assets/1cd16974-127c-4576-8cec-157a53697e58" />
+
+
+
+
