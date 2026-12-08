@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project2Offer</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent: #18181b;
+      --accent-hover: #27272a;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 顶栏 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 250, 250, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d4d4d8;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .status-dot.ready { background: #16a34a; }
+
+    /* 主容器 */
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* 通用卡片 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: opacity 0.2s ease;
+    }
+
+    .card.stale {
+      opacity: 0.45;
+    }
+
+    .stale-badge {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 8px;
+      font-weight: 400;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 分段选择器 */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    /* 表单控件 */
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .flex-1 { flex: 1; }
+
+    /* 按钮 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* 文件上传区 */
+    .dropzone {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 13px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--surface-subtle);
+    }
+
+    /* 统计条 */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 10px 14px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .stats-bar strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* 预览编辑器 */
+    .preview-box {
+      width: 100%;
+      height: 200px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      background: #fafafa;
+      resize: vertical;
+    }
+
+    /* 岗位配置栏 */
+    .config-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .role-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover, .chip.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+
+    /* 错误/状态提示 */
+    .notice {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      display: none;
+    }
+
+    .notice.error {
+      display: block;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    /* 结果区 */
+    .result-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 2px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--text);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* 内容排版 */
+    .section-block {
+      margin-bottom: 24px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .one-liner {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .module-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .module-item h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .module-item p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .pitch-box {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-size: 14px;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .mermaid-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      overflow-x: auto;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    /* 简历条目 */
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bullet-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+
+    .bullet-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .md-pre {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      white-space: pre-wrap;
+      color: var(--text);
+    }
+
+    /* 面试题卡片 */
+    .q-filter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      transition: border-color 0.15s;
+    }
+
+    .q-card.mastered {
+      opacity: 0.6;
+      background: #fafafa;
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .badge.hard { border-color: #fecaca; color: #b91c1c; background: #fef2f2; }
+    .badge.must { border-color: #d4d4d8; color: #09090b; background: #f4f4f5; }
+
+    .q-ref {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .q-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .q-detail {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .q-card.open .q-detail { display: block; }
+
+    .q-detail ul {
+      padding-left: 18px;
+      margin: 6px 0 12px;
+    }
+
+    .q-detail li { margin-bottom: 4px; }
+
+    .answer-script {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.7;
+      margin: 8px 0 12px;
+      white-space: pre-wrap;
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 隐患排雷 */
+    .risk-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .risk-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .risk-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .risk-script {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* 弹窗 */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-mask.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .modal h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field input { width: 100%; }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">P</span>
+      <span>Project2Offer</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-sm" id="btnModelConfig">
+        <span class="status-dot" id="modelDot"></span>
+        <span id="modelLabel">模型设置</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="notice" id="errorBox"></div>
+
+  <!-- 1. 导入源 -->
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title">项目来源</div>
+      <div class="segmented" id="sourceTabs">
+        <button class="active" data-mode="local">本地目录</button>
+        <button data-mode="git">Git 仓库</button>
+        <button data-mode="doc">文档产物</button>
+      </div>
+    </div>
+
+    <div id="modeLocal">
+      <div class="input-row">
+        <input type="text" id="localPath" class="flex-1" placeholder="输入本地项目路径，例如 E:\project\zenx-backend-lite" />
+        <button class="btn btn-primary" id="btnScanLocal">扫描</button>
+      </div>
+    </div>
+
+    <div id="modeGit" class="hidden">
+      <div class="input-row">
+        <input type="text" id="gitUrl" class="flex-1" placeholder="输入公开 GitHub / Gitee 仓库链接，例如 https://github.com/user/repo" />
+        <button class="btn btn-primary" id="btnScanGit">拉取并扫描</button>
+      </div>
+    </div>
+
+    <div id="modeDoc" class="hidden">
+      <input type="file" id="docFile" class="hidden" accept=".pdf,.docx,.md,.txt" />
+      <div class="dropzone" id="dropzone">
+        点击选择或拖拽文件至此（支持 PDF、Word、Markdown、TXT）
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 脱敏预览与生成配置 -->
+  <section class="card hidden" id="previewCard">
+    <div class="card-header">
+      <div class="card-title" id="previewTitle">脱敏预览</div>
+      <button class="btn btn-sm" id="btnTogglePreview">展开内容</button>
+    </div>
+
+    <div class="stats-bar" id="statsBar"></div>
+
+    <div id="previewEditorWrap" class="hidden">
+      <div class="tag-list" id="includedFilesList" style="margin-bottom:10px; max-height:90px; overflow-y:auto;"></div>
+      <textarea id="contextEditor" class="preview-box"></textarea>
+    </div>
+
+    <div class="config-row">
+      <input type="text" id="roleInput" class="flex-1" value="后端开发工程师" placeholder="目标岗位" />
+      <select id="senioritySelect">
+        <option value="应届/实习">应届 / 实习</option>
+        <option value="1-3年" selected>1-3 年</option>
+        <option value="3-5年">3-5 年</option>
+        <option value="5年以上">5 年以上</option>
+      </select>
+      <button class="btn btn-primary" id="btnAnalyze">生成报告</button>
+    </div>
+
+    <div class="role-presets" id="rolePresets">
+      <button class="chip active" data-role="后端开发工程师">后端开发</button>
+      <button class="chip" data-role="前端开发工程师">前端开发</button>
+      <button class="chip" data-role="全栈开发工程师">全栈开发</button>
+      <button class="chip" data-role="AI / 算法工程师">AI / 算法</button>
+      <button class="chip" data-role="产品经理">产品经理</button>
+      <button class="chip" data-role="运营 / 业务分析">运营 / 分析</button>
+    </div>
+  </section>
+
+  <!-- 3. 结构化报告 -->
+  <section class="card hidden" id="resultCard">
+    <div class="result-tabs">
+      <div class="tab-nav" id="resultNav">
+        <button class="tab-btn active" data-tab="overview">概览</button>
+        <button class="tab-btn" data-tab="resume">简历</button>
+        <button class="tab-btn" data-tab="questions">面试题</button>
+        <button class="tab-btn" data-tab="risks">隐患排雷</button>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm" id="btnCopyAll">复制 Markdown</button>
+        <button class="btn btn-sm" id="btnExportHtml">导出 HTML</button>
+      </div>
+    </div>
+
+    <!-- Tab: 概览 -->
+    <div class="tab-pane active" id="pane-overview"></div>
+
+    <!-- Tab: 简历 -->
+    <div class="tab-pane" id="pane-resume"></div>
+
+    <!-- Tab: 面试题 -->
+    <div class="tab-pane" id="pane-questions"></div>
+
+    <!-- Tab: 隐患排雷 -->
+    <div class="tab-pane" id="pane-risks"></div>
+  </section>
+</main>
+
+<!-- 模型设置弹窗 -->
+<div class="modal-mask" id="configModal">
+  <div class="modal">
+    <h3>模型配置</h3>
+    <div class="role-presets" style="margin-top:0; margin-bottom:14px;" id="providerPresets">
+      <button class="chip" data-url="https://api.deepseek.com/v1" data-model="deepseek-chat">DeepSeek</button>
+      <button class="chip" data-url="https://api.openai.com/v1" data-model="gpt-4o">OpenAI (GPT)</button>
+      <button class="chip" data-url="https://api.anthropic.com/v1" data-model="claude-sonnet-4-20250514">Claude</button>
+      <button class="chip" data-url="https://generativelanguage.googleapis.com/v1beta/openai" data-model="gemini-2.5-flash">Gemini</button>
+      <button class="chip" data-url="https://dashscope.aliyuncs.com/compatible-mode/v1" data-model="qwen-plus">通义千问</button>
+      <button class="chip" data-url="https://ark.cn-beijing.volces.com/api/v3" data-model="doubao-pro-32k">豆包</button>
+      <button class="chip" data-url="http://localhost:11434/v1" data-model="qwen2.5:14b">Ollama 本地</button>
+    </div>
+    <div class="field">
+      <label>Base URL</label>
+      <input type="text" id="cfgBaseUrl" placeholder="https://api.deepseek.com/v1" />
+    </div>
+    <div class="field">
+      <label>Model</label>
+      <input type="text" id="cfgModel" placeholder="deepseek-chat" />
+    </div>
+    <div class="field">
+      <label>API Key（仅保存在当前浏览器本地）</label>
+      <input type="password" id="cfgApiKey" placeholder="sk-..." />
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="btnCloseModal">取消</button>
+      <button class="btn btn-primary" id="btnSaveConfig">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid) {
+    mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+  }
+
+  const state = {
+    mode: 'local',
+    scanData: null,
+    scannedSignature: '',
+    report: null,
+    hasEnvKey: false,
+    mastered: new Set(),
+    difficultyFilter: '全部',
+  };
+
+  function markSourceChanged() {
+    if (!state.scanData) return;
+    const currentSig = state.mode === 'local'
+      ? 'local:' + $('localPath').value.trim()
+      : (state.mode === 'git' ? 'git:' + $('gitUrl').value.trim() : 'doc');
+    const changed = currentSig !== state.scannedSignature;
+    $('previewCard').classList.toggle('stale', changed);
+    $('resultCard').classList.toggle('stale', changed);
+    const titleEl = $('previewTitle');
+    if (titleEl && state.scanData) {
+      titleEl.innerHTML = changed
+        ? `脱敏预览 · ${escapeHtml(state.scanData.project_name)}<span class="stale-badge">来源已变更，请重新扫描</span>`
+        : `脱敏预览 · ${escapeHtml(state.scanData.project_name)}`;
+    }
+  }
+
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function showError(msg) {
+    const box = $('errorBox');
+    if (!msg) {
+      box.className = 'notice';
+      box.textContent = '';
+      return;
+    }
+    box.className = 'notice error';
+    box.textContent = msg;
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // 读取/保存本地模型配置
+  function getConfig() {
+    return {
+      base_url: localStorage.getItem('p2o_base_url') || 'https://api.deepseek.com/v1',
+      model: localStorage.getItem('p2o_model') || 'deepseek-chat',
+      api_key: localStorage.getItem('p2o_api_key') || '',
+    };
+  }
+
+  function refreshModelStatus() {
+    const cfg = getConfig();
+    const ready = Boolean(cfg.api_key || state.hasEnvKey);
+    $('modelDot').className = 'status-dot' + (ready ? ' ready' : '');
+    $('modelLabel').textContent = ready ? cfg.model : '配置模型';
+  }
+
+  async function loadDefaults() {
+    try {
+      const res = await fetch('/api/defaults');
+      const data = await res.json();
+      state.hasEnvKey = Boolean(data.has_env_key);
+      if (!localStorage.getItem('p2o_base_url') && data.base_url) {
+        localStorage.setItem('p2o_base_url', data.base_url);
+      }
+      if (!localStorage.getItem('p2o_model') && data.model) {
+        localStorage.setItem('p2o_model', data.model);
+      }
+    } catch (_) {}
+    refreshModelStatus();
+  }
+
+  // 模式切换
+  $('sourceTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    state.mode = btn.dataset.mode;
+    $('sourceTabs').querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+    $('modeLocal').classList.toggle('hidden', state.mode !== 'local');
+    $('modeGit').classList.toggle('hidden', state.mode !== 'git');
+    $('modeDoc').classList.toggle('hidden', state.mode !== 'doc');
+    showError('');
+    markSourceChanged();
+  });
+
+  $('localPath').addEventListener('input', markSourceChanged);
+  $('gitUrl').addEventListener('input', markSourceChanged);
+
+  // 岗位快捷标签
+  $('rolePresets').addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    $('roleInput').value = btn.dataset.role;
+    $('rolePresets').querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === btn));
+  });
+
+  // 扫描结果渲染（扫描新项目时自动清空并隐藏旧报告，避免新旧混淆）
+  function handleScanSuccess(data) {
+    state.scanData = data;
+    state.report = null;
+    state.mastered.clear();
+    state.difficultyFilter = '全部';
+    state.scannedSignature = state.mode === 'local'
+      ? 'local:' + $('localPath').value.trim()
+      : (state.mode === 'git' ? 'git:' + $('gitUrl').value.trim() : 'doc:' + data.project_name);
+
+    $('resultCard').classList.add('hidden');
+    $('resultCard').classList.remove('stale');
+    $('previewCard').classList.remove('hidden', 'stale');
+    $('previewEditorWrap').classList.add('hidden');
+    $('btnTogglePreview').textContent = '展开内容';
+    $('previewTitle').textContent = `脱敏预览 · ${data.project_name}`;
+
+    const sanitizeCount = Object.values(data.sanitize_stats || {}).reduce((a, b) => a + b, 0);
+    $('statsBar').innerHTML = `
+      <span>扫描文件 <strong>${data.total_files}</strong></span>
+      <span>提取核心 <strong>${data.included_files}</strong></span>
+      <span>自动脱敏 <strong>${sanitizeCount}</strong> 处</span>
+    `;
+    $('includedFilesList').innerHTML = (data.included_file_list || [])
+      .map((f) => `<span class="tag" style="font-family:var(--font-mono);font-size:11px;">${escapeHtml(f)}</span>`)
+      .join('');
+    $('contextEditor').value = data.context || '';
+    showToast('扫描与脱敏完成');
+  }
+
+  async function scanLocal() {
+    const path = $('localPath').value.trim();
+    if (!path) return showError('请输入本地项目目录路径');
+    showError('');
+    const btn = $('btnScanLocal');
+    btn.disabled = true;
+    btn.textContent = '扫描中...';
+    try {
+      const res = await fetch('/api/scan/local', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || '扫描失败');
+      handleScanSuccess(data);
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '扫描';
+    }
+  }
+
+  async function scanGit() {
+    const repo_url = $('gitUrl').value.trim();
+    if (!repo_url) return showError('请输入 Git 仓库链接');
+    showError('');
+    const btn = $('btnScanGit');
+    btn.disabled = true;
+    btn.textContent = '拉取中...';
+    try {
+      const res = await fetch('/api/scan/git', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ repo_url }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || '拉取失败');
+      handleScanSuccess(data);
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '拉取并扫描';
+    }
+  }
+
+  async function scanDocFile(file) {
+    if (!file) return;
+    showError('');
+    const dz = $('dropzone');
+    const prev = dz.textContent;
+    dz.textContent = `解析中：${file.name}...`;
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/scan/doc', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || '解析失败');
+      handleScanSuccess(data);
+      dz.textContent = `已解析：${file.name}（点击可更换）`;
+    } catch (err) {
+      showError(err.message);
+      dz.textContent = prev;
+    }
+  }
+
+  $('btnScanLocal').addEventListener('click', scanLocal);
+  $('btnScanGit').addEventListener('click', scanGit);
+
+  const dropzone = $('dropzone');
+  dropzone.addEventListener('click', () => $('docFile').click());
+  $('docFile').addEventListener('change', (e) => scanDocFile(e.target.files[0]));
+  dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) scanDocFile(e.dataTransfer.files[0]);
+  });
+
+  // 展开/收起脱敏内容
+  $('btnTogglePreview').addEventListener('click', () => {
+    const wrap = $('previewEditorWrap');
+    const hidden = wrap.classList.toggle('hidden');
+    $('btnTogglePreview').textContent = hidden ? '展开内容' : '收起内容';
+  });
+
+  // 生成报告
+  $('btnAnalyze').addEventListener('click', async () => {
+    const context = $('contextEditor').value.trim();
+    if (!context) return showError('请先扫描项目或上传文档');
+
+    const cfg = getConfig();
+    if (!cfg.api_key && !state.hasEnvKey) {
+      openConfigModal();
+      return showError('请先填写模型 API Key');
+    }
+
+    showError('');
+    const btn = $('btnAnalyze');
+    btn.disabled = true;
+    btn.textContent = '分析生成中...';
+
+    try {
+      const res = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          context,
+          role: $('roleInput').value.trim() || '开发工程师',
+          seniority: $('senioritySelect').value,
+          source_type: state.scanData?.source_type || 'local',
+          total_files: state.scanData?.total_files || 0,
+          api_key: cfg.api_key,
+          base_url: cfg.base_url,
+          model: cfg.model,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || '分析失败');
+      state.report = data;
+      state.mastered.clear();
+      state.difficultyFilter = '全部';
+      renderReport(data);
+      // 切换回第一个 Tab（概览）
+      $('resultNav').querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === 'overview'));
+      document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === 'pane-overview'));
+      $('resultCard').classList.remove('hidden', 'stale');
+      $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('报告已生成');
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '生成报告';
+    }
+  });
+
+  // 渲染报告
+  async function renderReport(data) {
+    const ov = data.overview || {};
+    const rs = data.resume || {};
+    const risks = data.risks || [];
+
+    // 1. 概览
+    const stackHtml = (ov.tech_or_skill_stack || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+    const modsHtml = (ov.core_modules || []).map((m) => `
+      <div class="module-item">
+        <h4>${escapeHtml(m.name)}</h4>
+        <p>${escapeHtml(m.summary)}</p>
+      </div>
+    `).join('');
+
+    $('pane-overview').innerHTML = `
+      <div class="section-block">
+        <div class="one-liner">${escapeHtml(ov.one_liner || ov.project_name || '')}</div>
+        <div class="tag-list">${stackHtml}</div>
+      </div>
+      ${ov.mermaid_diagram ? `
+      <div class="section-block">
+        <div class="section-label"><span>架构视图</span></div>
+        <div class="mermaid-box" id="mermaidContainer"><pre style="text-align:left;font-size:12px;">${escapeHtml(ov.mermaid_diagram)}</pre></div>
+      </div>` : ''}
+      <div class="section-block">
+        <div class="section-label"><span>核心模块</span></div>
+        <div class="module-grid">${modsHtml}</div>
+      </div>
+      <div class="section-block">
+        <div class="section-label">
+          <span>口述介绍参考</span>
+          <button class="btn btn-sm" onclick="copyText(state.report.overview.pitch_3min)">复制</button>
+        </div>
+        <div class="pitch-box">${escapeHtml(ov.pitch_3min || '')}</div>
+      </div>
+    `;
+
+    if (ov.mermaid_diagram && window.mermaid) {
+      try {
+        const { svg } = await mermaid.render('archGraph_' + Date.now(), ov.mermaid_diagram);
+        $('mermaidContainer').innerHTML = svg;
+      } catch (_) {}
+    }
+
+    // 2. 简历
+    const bulletsHtml = (rs.star_bullets || []).map((b) => `
+      <div class="bullet-item">
+        <span class="bullet-tag">${escapeHtml(b.tag)}</span>
+        <div>${escapeHtml(b.content)}</div>
+      </div>
+    `).join('');
+
+    $('pane-resume').innerHTML = `
+      <div class="section-block">
+        <div class="section-label"><span>建议角色</span></div>
+        <div class="one-liner">${escapeHtml(rs.role_title || '')}</div>
+        <p style="font-size:14px;color:var(--text-secondary);">${escapeHtml(rs.summary || '')}</p>
+      </div>
+      <div class="section-block">
+        <div class="section-label"><span>STAR 亮点条目</span></div>
+        <div class="bullet-list">${bulletsHtml}</div>
+      </div>
+      <div class="section-block">
+        <div class="section-label">
+          <span>简历 Markdown</span>
+          <button class="btn btn-sm" onclick="copyText(state.report.resume.markdown_ready)">一键复制</button>
+        </div>
+        <div class="md-pre">${escapeHtml(rs.markdown_ready || '')}</div>
+      </div>
+    `;
+
+    // 3. 面试题
+    renderQuestions();
+
+    // 4. 隐患排雷
+    $('pane-risks').innerHTML = risks.map((r) => `
+      <div class="risk-card">
+        <h4>${escapeHtml(r.title)}</h4>
+        <div class="risk-meta">依据：${escapeHtml(r.evidence)}</div>
+        <div class="risk-script"><strong>应对思路：</strong>${escapeHtml(r.interview_script)}</div>
+      </div>
+    `).join('') || '<p style="color:var(--text-muted);font-size:13px;">暂无明显隐患记录。</p>';
+  }
+
+  function renderQuestions() {
+    const questions = state.report?.questions || [];
+    const filtered = state.difficultyFilter === '全部'
+      ? questions
+      : questions.filter((q) => q.difficulty === state.difficultyFilter);
+
+    const filterBtns = ['全部', '必考', '进阶', '高难'].map((d) =>
+      `<button class="chip ${state.difficultyFilter === d ? 'active' : ''}" onclick="setDiffFilter('${d}')">${d}</button>`
+    ).join('');
+
+    const cardsHtml = filtered.map((q) => {
+      const isMastered = state.mastered.has(q.id);
+      const diffCls = q.difficulty === '高难' ? 'hard' : (q.difficulty === '必考' ? 'must' : '');
+      const points = (q.answer_points || []).map((p) => `<li>${escapeHtml(p)}</li>`).join('');
+      const followups = (q.follow_ups || []).map((f) => `<li>${escapeHtml(f)}</li>`).join('');
+      const topicText = q.topic || q.reference || '';
+      return `
+        <div class="q-card ${isMastered ? 'mastered' : ''}" id="qcard-${q.id}">
+          <div class="q-top">
+            <div class="q-badges">
+              <span class="badge ${diffCls}">${escapeHtml(q.difficulty || '必考')}</span>
+              <span class="badge">${escapeHtml(q.category || '核心方案')}</span>
+              <span class="q-ref">${escapeHtml(topicText)}</span>
+            </div>
+            <div class="q-actions">
+              <button class="btn btn-sm" onclick="toggleAnswer(${q.id})">参考答案</button>
+              <button class="btn btn-sm" onclick="toggleMastered(${q.id})">${isMastered ? '已掌握' : '标记掌握'}</button>
+            </div>
+          </div>
+          <div class="q-title">${q.id}. ${escapeHtml(q.question)}</div>
+          <div class="q-detail">
+            ${q.sample_answer ? `
+              <div class="section-label" style="margin-bottom:4px;">
+                <span>参考口述回答</span>
+                <button class="btn btn-sm" onclick="copyQuestionAnswer(${q.id})">复制</button>
+              </div>
+              <div class="answer-script">${escapeHtml(q.sample_answer)}</div>
+            ` : ''}
+            <p><strong>考察意图：</strong>${escapeHtml(q.intent || '')}</p>
+            <p style="margin-top:8px;"><strong>核心要点：</strong></p>
+            <ul>${points}</ul>
+            ${followups ? `<p><strong>连环追问：</strong></p><ul>${followups}</ul>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    $('pane-questions').innerHTML = `
+      <div class="q-filter">
+        <div class="role-presets" style="margin:0;">${filterBtns}</div>
+        <span class="card-meta">已掌握 ${state.mastered.size} / ${questions.length}</span>
+      </div>
+      <div class="q-list">${cardsHtml}</div>
+      <div style="margin-top:16px; text-align:center;">
+        <button class="btn" id="btnMoreQuestions" onclick="loadMoreQuestions()">再生成 5 道面试题</button>
+      </div>
+    `;
+  }
+
+  window.loadMoreQuestions = async () => {
+    const context = $('contextEditor').value.trim();
+    if (!context || !state.report) return;
+    const cfg = getConfig();
+    if (!cfg.api_key && !state.hasEnvKey) {
+      openConfigModal();
+      return showError('请先填写模型 API Key');
+    }
+    const btn = $('btnMoreQuestions');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '生成中...';
+    }
+    showError('');
+    try {
+      const existing = (state.report.questions || []).map((q) => q.question);
+      const res = await fetch('/api/more-questions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          context,
+          role: $('roleInput').value.trim() || '开发工程师',
+          seniority: $('senioritySelect').value,
+          existing_questions: existing,
+          count: 5,
+          api_key: cfg.api_key,
+          base_url: cfg.base_url,
+          model: cfg.model,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || '追加失败');
+      const newQs = data.questions || [];
+      let nextId = (state.report.questions || []).length + 1;
+      newQs.forEach((q) => {
+        q.id = nextId++;
+        state.report.questions.push(q);
+      });
+      state.difficultyFilter = '全部';
+      renderQuestions();
+      showToast(`已追加 ${newQs.length} 道面试题`);
+    } catch (err) {
+      showError(err.message);
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '再生成 5 道面试题';
+      }
+    }
+  };
+
+  window.setDiffFilter = (d) => {
+    state.difficultyFilter = d;
+    renderQuestions();
+  };
+
+  window.toggleAnswer = (id) => {
+    const card = $('qcard-' + id);
+    if (card) card.classList.toggle('open');
+  };
+
+  window.toggleMastered = (id) => {
+    if (state.mastered.has(id)) state.mastered.delete(id);
+    else state.mastered.add(id);
+    renderQuestions();
+  };
+
+  window.copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text || '');
+      showToast('已复制到剪贴板');
+    } catch (_) {
+      showToast('复制失败，请手动选中复制');
+    }
+  };
+
+  window.copyQuestionAnswer = (id) => {
+    const q = (state.report?.questions || []).find((item) => item.id === id);
+    if (q && q.sample_answer) copyText(q.sample_answer);
+  };
+
+  // 结果 Tab 切换
+  $('resultNav').addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    const tab = btn.dataset.tab;
+    $('resultNav').querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === 'pane-' + tab));
+  });
+
+  // 组装完整 Markdown
+  function buildFullMarkdown() {
+    if (!state.report) return '';
+    const { overview = {}, resume = {}, questions = [], risks = [] } = state.report;
+    const lines = [
+      `# ${overview.project_name || '项目面试与简历报告'}`,
+      '',
+      `> ${overview.one_liner || ''}`,
+      '',
+      `**技术 / 技能栈**：${(overview.tech_or_skill_stack || []).join(' / ')}`,
+      '',
+      '## 一、简历模块（STAR）',
+      '',
+      resume.markdown_ready || '',
+      '',
+      '## 二、高频项目面试题',
+      '',
+    ];
+    questions.forEach((q) => {
+      lines.push(`### ${q.id}. [${q.difficulty} · ${q.category}] ${q.question}`);
+      if (q.topic || q.reference) lines.push(`- 考察主题：${q.topic || q.reference}`);
+      if (q.sample_answer) {
+        lines.push('- 参考口述回答：');
+        lines.push(`  > ${q.sample_answer.replace(/\n/g, '\n  > ')}`);
+      }
+      if (q.intent) lines.push(`- 考察意图：${q.intent}`);
+      lines.push('- 核心要点：');
+      (q.answer_points || []).forEach((p) => lines.push(`  - ${p}`));
+      if ((q.follow_ups || []).length) {
+        lines.push('- 连环追问：');
+        q.follow_ups.forEach((f) => lines.push(`  - ${f}`));
+      }
+      lines.push('');
+    });
+    if (risks.length) {
+      lines.push('## 三、隐患排雷与演进话术', '');
+      risks.forEach((r, idx) => {
+        lines.push(`### ${idx + 1}. ${r.title}`);
+        lines.push(`- 依据：\`${r.evidence}\``);
+        lines.push(`- 应对思路：${r.interview_script}`, '');
+      });
+    }
+    return lines.join('\n');
+  }
+
+  $('btnCopyAll').addEventListener('click', () => copyText(buildFullMarkdown()));
+
+  // 导出独立离线 HTML
+  $('btnExportHtml').addEventListener('click', () => {
+    if (!state.report) return;
+    const { overview = {}, resume = {}, questions = [], risks = [] } = state.report;
+    const title = overview.project_name || 'Project2Offer 报告';
+    const html = `<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${escapeHtml(title)} - 面试报告</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;max-width:860px;margin:0 auto;padding:32px 20px;color:#09090b;background:#fafafa;line-height:1.65;}
+h1{font-size:22px;margin-bottom:8px;} h2{font-size:16px;margin:28px 0 12px;padding-bottom:6px;border-bottom:1px solid #e4e4e7;}
+.box{background:#fff;border:1px solid #e4e4e7;border-radius:8px;padding:16px;margin-bottom:12px;}
+.meta{font-size:12px;color:#71717a;font-family:monospace;} pre{white-space:pre-wrap;font-size:13px;background:#f4f4f5;padding:14px;border-radius:6px;}
+details summary{cursor:pointer;font-size:13px;color:#52525b;margin-top:8px;} ul{padding-left:20px;}
+</style></head><body>
+<h1>${escapeHtml(title)}</h1>
+<p style="color:#52525b;">${escapeHtml(overview.one_liner || '')}</p>
+<h2>简历模块</h2><div class="box"><pre>${escapeHtml(resume.markdown_ready || '')}</pre></div>
+<h2>项目面试题</h2>
+${questions.map((q) => `<div class="box"><div class="meta">${escapeHtml(q.difficulty)} · ${escapeHtml(q.category)} · ${escapeHtml(q.topic || q.reference || '')}</div><div style="font-weight:600;margin:6px 0;">${q.id}. ${escapeHtml(q.question)}</div><details><summary>展开参考回答与追问</summary>${q.sample_answer ? `<div style="background:#f4f4f5;padding:12px;border-radius:6px;margin:10px 0;white-space:pre-wrap;">${escapeHtml(q.sample_answer)}</div>` : ''}<p><strong>考察意图：</strong>${escapeHtml(q.intent || '')}</p><ul>${(q.answer_points || []).map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul>${(q.follow_ups || []).length ? `<p><strong>连环追问：</strong></p><ul>${q.follow_ups.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>` : ''}</details></div>`).join('')}
+<h2>隐患排雷</h2>
+${risks.map((r) => `<div class="box"><div style="font-weight:600;">${escapeHtml(r.title)}</div><div class="meta" style="margin:4px 0 8px;">${escapeHtml(r.evidence || '')}</div><div>${escapeHtml(r.interview_script || '')}</div></div>`).join('')}
+</body></html>`;
+
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${title}-面试与简历报告.html`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('已导出离线 HTML');
+  });
+
+  // 模型弹窗逻辑
+  function openConfigModal() {
+    const cfg = getConfig();
+    $('cfgBaseUrl').value = cfg.base_url;
+    $('cfgModel').value = cfg.model;
+    $('cfgApiKey').value = cfg.api_key;
+    $('configModal').classList.add('open');
+  }
+
+  $('btnModelConfig').addEventListener('click', openConfigModal);
+  $('btnCloseModal').addEventListener('click', () => $('configModal').classList.remove('open'));
+  $('configModal').addEventListener('click', (e) => {
+    if (e.target === $('configModal')) $('configModal').classList.remove('open');
+  });
+
+  $('providerPresets').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    $('cfgBaseUrl').value = chip.dataset.url;
+    $('cfgModel').value = chip.dataset.model;
+  });
+
+  $('btnSaveConfig').addEventListener('click', () => {
+    localStorage.setItem('p2o_base_url', $('cfgBaseUrl').value.trim());
+    localStorage.setItem('p2o_model', $('cfgModel').value.trim());
+    localStorage.setItem('p2o_api_key', $('cfgApiKey').value.trim());
+    $('configModal').classList.remove('open');
+    refreshModelStatus();
+    showToast('配置已保存到本地浏览器');
+  });
+
+  loadDefaults();
+</script>
+</body>
+</html>

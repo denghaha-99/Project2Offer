@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+output/
+tmp_repos/
+build/
+dist/
+*.spec
+*.log
+.DS_Store
+# 防止把本地测试导出的私人面试报告误传到公开仓库
+/*.html
+PROJECT_PLAN.md
